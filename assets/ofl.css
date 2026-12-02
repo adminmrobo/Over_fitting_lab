@@ -1,0 +1,24 @@
+/* ofl.css — 과적합 연구실 전용 블록 (발표 현황·평가단 판정·위로) */
+.claims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.claim{border:2px solid var(--rule);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;background:#fff}
+.claim img{width:56px;height:56px;border-radius:12px;flex:0 0 56px}
+.claim .nm{font-weight:700;font-size:.9rem}.claim .t{font-weight:800}
+.claim.now{border-color:#f2d9b0;background:#fdf8ef}.claim.done{border-color:#ddd3f6;background:#f8f5ff}.claim.wait{opacity:.8}
+.cast .c.pres{border-color:#f2d9b0}.cast .c.eval{border-color:#c3d5f7}.cast .c.mentor{border-color:#bfe6df}
+.tag.pres{background:#fbeed8;color:#9a5d0c}.tag.eval{background:#e4edfd;color:#2a4f9c}.tag.mentor{background:#e2f5f1;color:#0b7a6b}
+.stage{border:2px solid #ddd3f6;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:16px;background:#fff}
+.stage .pres{display:flex;gap:14px;align-items:center;background:#fdf8ef;border:2px solid #f2d9b0;border-radius:14px;padding:14px}
+.stage .pres img.lead{width:104px;height:104px;border-radius:16px;flex:0 0 104px}
+.stage .nm{font-weight:800}.stage .claimtxt{margin:4px 0}.stage .big{font-size:1.5rem;font-weight:900;color:#9a5d0c}
+.stage .go{align-self:center}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.checks .chk{border:2px solid #c3d5f7;background:#f3f7ff;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+.checks .chk img{width:56px;height:56px;border-radius:12px;flex:0 0 56px}.checks .res{font-size:.94rem;margin-top:4px}
+.comfort .principle{border:2px solid #bfe6df;background:#f2fbf9;border-radius:16px;padding:16px 20px}
+.comfort .principle .h{font-weight:800;margin-bottom:6px}.comfort .principle ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.minitable td,.minitable th{text-align:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--sub)}.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.foldgrid{display:grid;gap:4px}.foldgrid .r{display:grid;grid-template-columns:70px repeat(5,1fr) 70px;gap:4px;align-items:center;font-size:.82rem}
+.foldgrid .b{border-radius:8px;padding:6px 2px;text-align:center;border:1.5px solid #c3d5f7;background:#eef4ff}.foldgrid .b.v{background:#fff4d6;border-color:#e8c46a;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:3px}.dots span{width:16px;height:16px;border-radius:4px;display:inline-block;font-size:9px;line-height:16px;text-align:center;color:#fff}
+@media (max-width:860px){.claims,.checks{grid-template-columns:1fr}.foldgrid .r{grid-template-columns:52px repeat(5,1fr) 52px;font-size:.74rem}}
