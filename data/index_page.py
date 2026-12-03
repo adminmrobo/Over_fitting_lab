@@ -1,10 +1,11 @@
 # index_page.py — 목차 페이지
+from figures import COVER_ALT
 def build(g):
     spr,dialog,nav,claimboard,cast_html,head,footer=[g[k] for k in ['spr','dialog','nav','claimboard','cast_html','head','footer']]
     P=dict(slug='index',file='index.html',num='목차',title='과적합 연구실 — "제 모델이 최적이에요!"의 함정',
       desc='머신러닝을 처음 배우는 분을 위한 과적합·교차검증 해설 시리즈. 시아·모아·하루가 각자 "최적화했다"고 발표했다가 평가단(주판봇·X1·X2·X3)에게 재검토 판정을 받고, 박사와 초파리에게 위로받으며 왜 훈련 데이터에 지나치게 맞추면 안 되는지, 왜 여러 번 검증하는지 배웁니다.',og='assets/img/og_index.webp')
     h=head(P)+nav('index.html')
-    h+='<figure class="cover"><img src="assets/img/cover_index.webp" alt="픽셀아트 연구실 발표회. 위쪽 무대에 시아·모아(왼쪽)와 하루(오른쪽)가 반짝이는 표정으로 서 있고, 가운데 칠판에 "TRAIN vs VALIDATION" 그래프가 있다. 파란 훈련 오차는 계속 내려가고 빨간 검증 오차는 내려갔다가 다시 올라간다. 아래 마룻바닥에 평가단 주판봇·X1·X2·X3가 나란히 있고, 양 끝에서 박사와 초파리가 지켜본다" width="1600" height="900"></figure>'
+    h+='<figure class="cover"><img src="assets/img/cover_index.webp" alt="'+COVER_ALT['index']+'" width="1600" height="900"></figure>'
     h+=f'''<header class="hero" id="top"><div class="wrap"><div class="kicker">연구실 해설 시리즈 · 목차</div><h1>과적합 연구실</h1>
 <p class="sub">세 인턴이 차례로 "제 모델이 최적이에요!"라고 발표합니다. 평가단은 매번 <b>재검토</b>를 외치고, 박사와 초파리는 혼난 인턴을 위로하며 원리를 알려 줘요. 세 발표를 따라가면, 머신러닝을 처음 배우는 분도 <b>왜 훈련 데이터에 지나치게 맞추면 안 되는지</b>, <b>왜 여러 번 검증하는지</b> 스스로 설명할 수 있게 됩니다.</p>
 {claimboard(0)}<div style="margin-top:24px">{dialog([('doc','smile','어서 와요. 오늘은 인턴들의 모델 발표회예요. 저는 발표가 끝나면 인턴들과 이야기를 나누는 역할이에요.'),('robo','firm','평가단장 주판봇이다. X1·X2·X3와 함께, 발표된 숫자가 정말 믿을 만한지 확인한다.'),('x1','smile','저는 "처음 보는 데이터에서도?", X2는 "다르게 나눠도?", X3는 "답이 새어 들어간 곳은?"을 확인해요.'),('fly','point','나는 혼난 인턴들 옆에 있을 거야. 나도 다 해 본 실수거든.'),('haru','smile','평소에는 수식이 나오면 여러분 대신 물어보는 조수인데, 파트 3에서는 제가 발표자예요!')])}</div></div></header>'''
@@ -17,6 +18,8 @@ def build(g):
 <li>파트 끝 <b>평가단 판정</b>에서 "통과"와 "재검토" 중 하나를 먼저 골라 보세요. 그다음 평가위원 셋의 확인 결과가 열립니다.</li>
 <li>판정 뒤 <b>박사와 초파리의 위로</b>에서 실수의 원리를 정리하고, 다음 파트로 넘어가요.</li>
 <li>숫자는 원자료와 같은 규칙으로 만든 교육용 합성 데이터예요. 실제 학생·가게와 관계없어요.</li></ol></div></section>'''
+    fig=g['fig']
+    h+='<section class="sec" id="journey"><div class="wrap stack"><h2>데이터의 여행 — 나뉘고, 배우고, 검증되기</h2><p class="note">글을 읽기 전에 그림 네 장으로 전체 흐름을 먼저 보세요. 파랑 = 훈련, 노랑 = 검증, 빨강 = 시험(봉인).</p><div class="figrow two">'+''.join(fig(n) for n in ['journey_split','journey_train','journey_validate','journey_kfold'])+'</div><div class="figrow two">'+fig('anim_split')+fig('anim_overfit')+'</div></div></section>'
     cards=[('part1_sia.html','part1','파트 1 · 챕터 1~5','시아의 12차 곡선','일반화 → MSE → 과소적합 → 과적합 → 편향과 분산. 발표: "훈련 오차 최저 12차가 최적!"','약 35분 · 실험 5개 · 판정 1'),
      ('part2_moa.html','part2','파트 2 · 챕터 6~10','모아의 시험지 미리 보기','훈련·검증·시험 → 고르는 과정의 과적합 → 릿지(L2) → 라쏘(L1)·조기 종료 → 학습 곡선. 발표: "시험 점수 최고 설정!"','약 40분 · 실험 5개 · 판정 2'),
      ('part3_haru.html','part3','파트 3 · 챕터 11~16','하루의 운 좋은 한 번','나누기의 흔들림 → K겹 교차검증 → 층화 → 그룹·시간 → 정보 새기·파이프라인 → 그리드 탐색. 발표: "1.27과 0.43!"','약 45분 · 실험 6개 · 판정 3'),

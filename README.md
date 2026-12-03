@@ -13,7 +13,7 @@
 ## 만들기
 ```
 python3 tools/gen.py           # 교육용 숫자 (assets/data.js, tools/ds.json)
-python3 tools/make_covers.py   # 임시 픽셀아트 표지
+# python3 tools/make_covers.py  # (쓰지 않음) 예전 임시 표지 — 지금 표지는 GPT로 받은 그림
 python3 build.py               # HTML 페이지
 python3 tools/verify_numbers.py  # 숫자 검산 (94개)
 python3 tools/test_practice.py   # 실전 연습장 미션 판정 점검

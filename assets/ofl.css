@@ -22,3 +22,15 @@
 .foldgrid .b{border-radius:8px;padding:6px 2px;text-align:center;border:1.5px solid #c3d5f7;background:#eef4ff}.foldgrid .b.v{background:#fff4d6;border-color:#e8c46a;font-weight:700}
 .dots{display:flex;flex-wrap:wrap;gap:3px}.dots span{width:16px;height:16px;border-radius:4px;display:inline-block;font-size:9px;line-height:16px;text-align:center;color:#fff}
 @media (max-width:860px){.claims,.checks{grid-template-columns:1fr}.foldgrid .r{grid-template-columns:52px repeat(5,1fr) 52px;font-size:.74rem}}
+/* GPT 그림 */
+.ofig{margin:0;border:2px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}
+.ofig img{display:block;width:100%;height:auto}
+.ofig figcaption{padding:10px 14px;font-size:.92rem;color:#4a475a;line-height:1.6}
+.ofig figcaption .btns{display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle}
+.ofig figcaption .btns button{padding:3px 10px;font-size:.82rem}
+.ofig.chscene{max-width:860px;margin:0 auto}
+.ofig.wide{max-width:960px;margin:0 auto;width:100%}
+.figrow{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;border:2px dashed #ddd3f6;border-radius:16px;padding:14px}
+.figrow .figh{grid-column:1/-1;font-weight:800;color:#7b4fd6}
+.figrow.two{border:none;padding:0}
+@media (max-width:860px){.figrow{grid-template-columns:1fr}}

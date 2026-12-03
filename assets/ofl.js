@@ -23,6 +23,10 @@ function bars(host,vals,o){o=Object.assign({W:360,H:200,ymax:Math.max(...vals)*1
   if(o.ref){P.line('over',0,o.ref.v,vals.length,o.ref.v,{stroke:o.ref.color||'#22a45d','stroke-dasharray':'5 4','stroke-width':2});if(o.ref.label){const t=P.add('over','text',{x:P.W-P.R-4,y:P.sy(o.ref.v)-5,'text-anchor':'end','font-size':10.5,fill:o.ref.color||'#22a45d','font-weight':700});t.textContent=o.ref.label;}}
   return P;}
 const sub=(a,idx)=>idx.map(i=>a[i]);
-document.addEventListener('DOMContentLoaded',judge);
+function anims(){const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('figure.anim').forEach(f=>{const img=f.querySelector('img'),bp=f.querySelector('.ap'),bn=f.querySelector('.an'),n=+f.dataset.n;let playing=!reduce,k=1;
+  const still=()=>{img.src=f.dataset.still+k+'.webp';};const set=()=>{bp.textContent=playing?'멈춤':'재생';if(playing)img.src=f.dataset.anim;else still();};
+  bp.onclick=()=>{playing=!playing;set();};bn.onclick=()=>{playing=false;k=k%n+1;set();};if(reduce)set();});}
+document.addEventListener('DOMContentLoaded',()=>{judge();anims();});
 G.OFL={bars,sub};
 })(window);

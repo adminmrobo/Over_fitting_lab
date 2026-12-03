@@ -3,6 +3,7 @@
 import json, importlib, html, re, datetime, sys, os, hashlib
 sys.path.insert(0,'data')
 from common import *
+from figures import ALT, COVER_ALT, EXTRA
 TODAY=datetime.date.today().isoformat()
 E=html.escape
 def spr(who,mood,cls='',alt=''):
@@ -48,13 +49,27 @@ def mathbox(m):
 def whybox(w,model=True):
     return f'''<div class="ez-why"><h3>왜 이 {'모델' if model else '방법'}을 쓰나</h3>
 <p><b>문제 상황</b> — {w[0]}</p><p><b>앞 방법의 한계</b> — {w[1]}</p><p><b>해법</b> — <b>{w[2]}</b></p><p class="note">쉽게 말하면: {w[3]}</p></div>'''
+def fig(name,pre='',cls=''):
+    """GPT로 받은 그림 하나. anim_* 은 움직이는 WebP + 멈춤/프레임 넘기기 단추"""
+    alt,cap=ALT[name]
+    if name.startswith('anim_'):
+        if not os.path.exists(f'assets/img/anim/{name}.webp'): return ''
+        return (f'<figure class="ofig anim {cls}" data-anim="{pre}assets/img/anim/{name}.webp" data-still="{pre}assets/img/anim/{name}_f" data-n="6">'
+                f'<img src="{pre}assets/img/anim/{name}.webp" alt="{E(alt)}" width="496" height="279" loading="lazy">'
+                f'<figcaption><span class="tag">움직이는 그림</span> {cap} <span class="btns"><button type="button" class="ap">멈춤</button><button type="button" class="an">다음 장면 ▶</button></span></figcaption></figure>')
+    if not os.path.exists(f'assets/img/scenes/{name}.webp'): return ''
+    w,h=(1200,800) if name.startswith(('scene_','judge_','comfort_')) else (1600,900)
+    return f'<figure class="ofig {cls}"><img src="{pre}assets/img/scenes/{name}.webp" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy">'+(f'<figcaption>{cap}</figcaption>' if cap else '')+'</figure>'
 def chapter(c):
     h=f'<section class="level" id="{c["id"]}"><div class="wrap stack">'
     h+=f'<div class="lvhead"><div class="num">{c["num"]}</div><h2>{c["title"]}</h2><div class="tags">'+''.join(f'<span class="tag">{t}</span>' for t in c['tags'])+'</div></div>'
+    n=int(c['id'][2:]);h+=fig(f'scene_ch{n:02d}',cls='chscene')
     h+=dialog(c['open'])
     if c.get('review'): h+=f'<div class="review"><b>30초 복습 — {c["review"][0]}</b><br>{c["review"][1]}</div>'
     if c.get('why') or c.get('math'):
         h+='<div class="easy">'+(whybox(c['why'],c.get('model',True)) if c.get('why') else '')+(mathbox(c['math']) if c.get('math') else '')+'</div>'
+    ex=[fig(x) for x in EXTRA.get(c['id'],[])]
+    if any(ex): h+='<div class="figrow"><div class="figh">그림으로 한 번 더</div>'+''.join(ex)+'</div>'
     if c.get('pair'): h+=f'<div class="pair"><div><h3>일상으로 치면</h3>{c["pair"][0]}</div><div><h3>실제로는 이런 곳에</h3>{c["pair"][1]}</div></div>'
     h+=dialog(c['talk'],'dialog lvtalk')
     h+=f'<div class="panel" id="{c["id"]}-panel"><div class="ptitle">🧪 실험 — {c["panel_title"]}</div>{c["panel"]}</div>'
@@ -70,6 +85,7 @@ def judge(b):
     checks=''.join(f'<div class="chk {w}">{spr(w,"think",cls="cj")}<div><div class="nm">{CAST[w]["label"]} · {t}</div><div class="res">{r}</div></div></div>' for w,t,r in b['checks'])
     return f'''<section class="sec judge" id="judge"><div class="wrap stack">
 <div><div class="kicker">평가단 판정 · {b['round']}</div><h2>{b['title']}</h2></div>
+{fig('judge_part'+b['id'][1:],cls='wide')}
 {dialog(b['before'])}
 <div class="stage" id="{b['id']}" data-ans="{b['ans']}">
  <div class="pres">{spr(b['who'],'spark',cls='lead')}<div><div class="nm">{CAST[b['who']]['label']}의 발표</div><div class="claimtxt">{b['claim']}</div><div class="big">{b['claim_score']}</div></div></div>
@@ -82,6 +98,7 @@ def judge(b):
 </div></section>'''
 def comfort(c):
     return f'''<section class="sec comfort" id="comfort"><div class="wrap stack"><div><div class="kicker">위로와 원리</div><h2>{c['title']}</h2></div>
+{fig(c['img'],cls='wide')}
 {dialog(c['lines'])}<div class="principle"><div class="h">오늘 꼭 가져갈 원리</div><ol>{''.join(f'<li>{p}</li>' for p in c['principles'])}</ol></div></div></section>'''
 def kg_section(P,nodes,edges):
     return f'''<section class="sec" id="kg"><div class="wrap stack"><div><div class="kicker">지식 색인</div><h2>이 페이지에 나온 개념 지도</h2>
@@ -142,7 +159,7 @@ def footer(P,pre=''):
 def page(P,idx):
     kgd,refs_,meta=build_kg(P)
     h=head(P)+nav(P['file'])
-    h+=f'<figure class="cover"><img src="{P["cover"]}" alt="{E(P["cover_alt"])}" width="1600" height="900"></figure>'
+    h+=f'<figure class="cover"><img src="{P["cover"]}" alt="{E(COVER_ALT[P['cover'].split('cover_')[1].split('.')[0]])}" width="1600" height="900"></figure>'
     h+=f'<header class="hero" id="top"><div class="wrap"><div class="kicker">{SERIES} · {P["num"]}</div><h1>{P["title"]}</h1><p class="sub">{P["sub"]}</p>{claimboard(idx)}<div style="margin-top:24px">{dialog(P["hero"])}</div></div></header>'
     w,y,u=P['plain']
     h+=f'''<section class="sec" id="plain"><div class="wrap stack"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
@@ -153,7 +170,7 @@ def page(P,idx):
     h+=f'<section class="sec" id="why"><div class="wrap stack"><h2>왜 이 파트를 배우나</h2>{P["why"]}</div></section>'
     h+=f'<section class="sec" id="map"><div class="wrap stack"><h2>큰 그림 — 지금 어디쯤?</h2>{bigmap(P["slug"])}<p>{P["where"]}</p></div></section>'
     for c in P['chapters']: h+=chapter(c)
-    h+=judge(P['judge'])+comfort(P['comfort'])
+    h+=judge(P['judge'])+comfort(dict(P['comfort'],img='comfort_part'+str(idx+1)))
     h+=f'<section class="sec" id="exam"><div class="wrap stack"><div><div class="kicker">{P["num"]} 쪽지시험</div><h2>박사의 쪽지시험 — 5문항</h2><p class="note">처음 고른 답으로 채점해요. 틀려도 다시 눌러 해설을 볼 수 있어요. 기록은 저장하지 않습니다.</p></div>'
     h+=dialog([('doc','smile','계산기는 필요 없어요. 작은 숫자로 손계산 한 번이면 됩니다. 막히면 문항 아래 챕터 링크로 돌아가도 괜찮아요.')])
     h+='<div class="exam">'+''.join(f'<div class="quiz" id="exam-{i+1}" data-ans="{q["ans"]}" data-ok="{E(q["ok"])}" data-no="{E(q["no"])}" data-ref="{q["ref"]}" data-refname="{E(q["refname"])}"><div class="q">{i+1}. {q["q"]}</div><div class="opts">'+''.join(f'<button type="button">{o}</button>' for o in q['opts'])+f'</div><div class="fb" aria-live="polite"></div><div class="note">관련: <a href="{q["ref"]}">{q["refname"]}</a></div></div>' for i,q in enumerate(P['exam']))

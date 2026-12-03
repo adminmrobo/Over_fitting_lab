@@ -1,5 +1,6 @@
 # practice_page.py — 마지막 장 실전 연습장 (문구)
 from common import *
+from figures import COVER_ALT
 SCENES=[
  ('school','sc1','<b>과외 학원</b>이에요. 학생마다 주당 숙제 시간(0~12시간)과 모의고사 향상 점수가 있어요. 숙제가 적당할 때 가장 많이 오르고, 너무 많으면 지쳐서 덜 올라요. 곡선의 차수와 릿지 세기를 정해, 다음 학기 학생(검증 60명)의 향상 점수를 맞혀야 해요.',
    [('sc1-s1','모은 학생 수 n (명)',20,200,5,40,''),('sc1-s2','점수의 들쭉날쭉함(잡음 표준편차)',1,3,0.2,1.6,'')],[('sc1-s3','곡선 차수',1,12,1,12,''),('sc1-s4','릿지 세기 log₁₀ α (−4 = 0.0001, 2 = 100)',-4,2,1,-4,'')],'',
@@ -29,7 +30,7 @@ def build(g):
     P=dict(slug='practice',file='practice/index.html',num='마지막 장',title='실전 연습장 — 세 사업장에서 정직하게 검증하기',
       desc='과적합·정규화·교차검증을 가상 사업장(과외 학원·동네 빵집·걷기 앱)에서 직접 조작하는 시뮬레이터. 사업장마다 미션 3개, 자동 판정.',og='assets/img/og_practice.webp')
     h=head(P,'../').replace('href="../assets/ofl.css?v=1">','href="../assets/ofl.css?v=1"><link rel="stylesheet" href="practice.css?v=1">')+nav('practice')
-    h+='<figure class="cover"><img src="../assets/img/cover_practice.webp" alt="픽셀아트 연구실 조종실. 벽의 화면 세 개에 SCHOOL·BAKERY·WALK라는 이름과 그래프가 떠 있고, 그 아래 색깔 단추가 달린 조종대가 있다. 박사와 초파리가 가운데에 서 있고, 시아·모아·하루와 주판봇·X1이 둘러서 지켜본다" width="1600" height="900"></figure>'
+    h+='<figure class="cover"><img src="../assets/img/cover_practice.webp" alt="'+COVER_ALT['practice']+'" width="1600" height="900"></figure>'
     h+=f'''<header class="hero"><div class="wrap"><div class="kicker">{SERIES} · 마지막 장</div><h1>실전 연습장</h1><p class="sub">세 파트에서 배운 손잡이를 가상 사업장에서 직접 돌려 봅니다. 사업장마다 "실제"로 쓰일 데이터(다음 학기 학생, 다음 30일, 새 사용자)를 미리 만들어 두었어요. 여러분의 검증 방법이 그 실제 오차를 얼마나 정직하게 미리 알려 주는지가 핵심이에요. 주소 끝에 #school, #bakery, #walk를 붙이면 그 사업장이 바로 열려요.</p>
 <div style="margin-top:18px">{dialog([('doc','smile','사업장마다 미션이 세 개예요. ① 정직한 검증으로 좋은 선택 찾기 ② 함정 직접 보기 ③ 조건을 바꿔도 결론이 유지되는지 확인.'),('robo','firm','평가단도 지켜본다. 이번엔 너무 좋은 숫자가 나오면 내가 먼저 의심하겠다.')])}</div></div></header>
 <main class="wrap stack" style="padding-bottom:40px"><div class="tabs" role="tablist" aria-label="사업장 고르기"><button data-t="school">① 과외 학원 (차수·릿지)</button><button data-t="bakery">② 동네 빵집 (시간 순서)</button><button data-t="walk">③ 걷기 앱 (사용자 단위)</button></div>

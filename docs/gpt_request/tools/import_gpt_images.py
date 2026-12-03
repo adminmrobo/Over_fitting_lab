@@ -4,7 +4,7 @@ python3 docs/gpt_request/tools/import_gpt_images.py <받은그림폴더>   (저�
 - cover_*      → assets/img/cover_*.webp 1600×900(220KB 이하) + .png 800×450 + og_*.webp 1200×630 + thumb_*.webp 960×420
 - scene_*/judge_*/comfort_* → assets/img/scenes/*.webp 1200×800(180KB 이하)
 - journey_*/three_* → assets/img/scenes/*.webp 1600×900(220KB 이하)
-- anim_*       → 3열×2행 시트를 프레임 6장으로 잘라 assets/img/anim/<이름>_f1~6.webp(800×450) + <이름>.webp(움직이는 WebP, 0.7초, 반복)
+- anim_*       → 3열×2행 시트를 프레임 6장으로 잘라 assets/img/anim/<이름>_f1~6.webp(496×279, 확대 없음) + <이름>.webp(움직이는 WebP, 0.7초, 반복)
 """
 import sys, os, glob
 from PIL import Image
@@ -43,8 +43,8 @@ for p in sorted(glob.glob(os.path.join(SRC, '*'))):
         for r in range(2):
             for c in range(3):
                 f = trim_border(im.crop((c * fw, r * fh, (c + 1) * fw, (r + 1) * fh)))
-                f = fit(f, 800, 450); frames.append(f); f.save(f'{IMG}/anim/{name}_f{len(frames)}.webp', 'WEBP', quality=80)
-        frames[0].save(f'{IMG}/anim/{name}.webp', 'WEBP', save_all=True, append_images=frames[1:], duration=[700] * 5 + [1400], loop=0, quality=75, method=6)
+                f = fit(f, 496, 279); frames.append(f); f.save(f'{IMG}/anim/{name}_f{len(frames)}.webp', 'WEBP', quality=86)  # 받은 크기 그대로(확대하지 않음)
+        frames[0].save(f'{IMG}/anim/{name}.webp', 'WEBP', save_all=True, append_images=frames[1:], duration=[700] * 5 + [1400], loop=0, quality=82, method=6)
         q = 'anim'
     else:
         print('이름 규칙 밖, 건너뜀:', name); continue
